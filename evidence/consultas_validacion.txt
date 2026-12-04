@@ -1,0 +1,25 @@
+﻿BatchId|RecordsProcessed|RecordsInserted|RecordsRejected|Duplicates|Status
+-------|----------------|---------------|---------------|----------|------
+417FD583-492E-47FC-9AE3-E6B549F4D57B|14|12|2|1|COMPLETED
+canal|opiniones
+-----|---------
+ENCUESTA|4
+RED_SOCIAL|4
+WEB|4
+codigo_origen|nombre|opiniones|promedio
+-------------|------|---------|--------
+501|AudÃ­fonos inalÃ¡mbricos|3|4.666666
+502|RatÃ³n inalÃ¡mbrico|3|2.333333
+503|BaterÃ­a portÃ¡til|3|3.000000
+504|Cargador USB-C|3|3.666666
+nombre|opiniones
+------|---------
+NEGATIVO|3
+NEUTRO|2
+POSITIVO|7
+huérfanos|duplicados
+---------|----------
+0|0
+RecordsProcessed|RecordsInserted|RecordsRejected|Duplicates|Status
+----------------|---------------|---------------|----------|------
+14|0|14|13|COMPLETED

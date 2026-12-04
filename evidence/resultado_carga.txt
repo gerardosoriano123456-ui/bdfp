@@ -1,0 +1,14 @@
+﻿BatchId|RecordsProcessed|RecordsInserted|RecordsRejected|Duplicates|Status
+-------|----------------|---------------|---------------|----------|------
+417FD583-492E-47FC-9AE3-E6B549F4D57B|14|12|2|1|COMPLETED
+hechos|productos|fuentes
+------|---------|-------
+12|4|4
+nombre|total
+------|-----
+NEGATIVO|3
+NEUTRO|2
+POSITIVO|7
+filas_sin_dimension|claves_duplicadas|filas_en_staging
+-------------------|-----------------|----------------
+0|0|0

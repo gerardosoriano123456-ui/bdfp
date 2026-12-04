@@ -1,0 +1,284 @@
+<Window x:Class="OpinionEtl.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema de Análisis de Opiniones | ETL"
+        Height="780"
+        Width="940"
+        MinHeight="700"
+        MinWidth="780"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F4F7FB" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="White" />
+        <SolidColorBrush x:Key="SurfaceBorderBrush" Color="#E2E8F0" />
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#0F172A" />
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#334155" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#64748B" />
+        <SolidColorBrush x:Key="InputBackgroundBrush" Color="White" />
+        <SolidColorBrush x:Key="InputForegroundBrush" Color="#0F172A" />
+        <SolidColorBrush x:Key="InputBorderBrush" Color="#CBD5E1" />
+        <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="White" />
+        <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#0F172A" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
+        <SolidColorBrush x:Key="AccentForegroundBrush" Color="White" />
+        <SolidColorBrush x:Key="StatusBrush" Color="#334155" />
+        <SolidColorBrush x:Key="StatusErrorBrush" Color="Firebrick" />
+        <SolidColorBrush x:Key="KpiBlueBackgroundBrush" Color="#EFF6FF" />
+        <SolidColorBrush x:Key="KpiBlueForegroundBrush" Color="#1D4ED8" />
+        <SolidColorBrush x:Key="KpiGreenBackgroundBrush" Color="#F0FDF4" />
+        <SolidColorBrush x:Key="KpiGreenForegroundBrush" Color="#15803D" />
+        <SolidColorBrush x:Key="KpiAmberBackgroundBrush" Color="#FFFBEB" />
+        <SolidColorBrush x:Key="KpiAmberForegroundBrush" Color="#B45309" />
+        <SolidColorBrush x:Key="KpiRedBackgroundBrush" Color="#FEF2F2" />
+        <SolidColorBrush x:Key="KpiRedForegroundBrush" Color="#B91C1C" />
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="16,9" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ButtonBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundBrush}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Sistema de análisis de opiniones"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                <TextBlock Text="Carga encuestas, reseñas y comentarios al Data Warehouse."
+                           Margin="0,5,0,0"
+                           FontSize="14"
+                           Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+            <Button x:Name="ThemeButton"
+                    Grid.Column="1"
+                    Margin="16,4,0,0"
+                    Content="Modo oscuro"
+                    ToolTip="Cambiar entre tema claro y tema oscuro"
+                    Click="ThemeButton_Click" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Padding="20"
+                        Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="1. Selecciona las carpetas"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   Margin="0,0,0,14" />
+
+                        <TextBlock Text="Carpeta con los archivos CSV"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                        <Grid Margin="0,6,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="InputPathTextBox"
+                                     Grid.Column="0"
+                                     Margin="0,0,10,0" />
+                            <Button x:Name="BrowseInputButton"
+                                    Grid.Column="1"
+                                    Content="Examinar..."
+                                    Click="BrowseInputButton_Click" />
+                        </Grid>
+
+                        <TextBlock Text="Carpeta para guardar el informe de rechazados"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="RejectedPathTextBox"
+                                     Grid.Column="0"
+                                     Margin="0,0,10,0" />
+                            <Button x:Name="BrowseRejectedButton"
+                                    Grid.Column="1"
+                                    Content="Examinar..."
+                                    Click="BrowseRejectedButton_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,14,0,0"
+                        Padding="20"
+                        Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="2. Conexión a SQL Server"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                        <TextBlock Text="La cadena se utiliza solo durante esta sesión y no se guarda en archivos."
+                                   Margin="0,5,0,10"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource MutedBrush}" />
+                        <TextBox x:Name="ConnectionStringTextBox"
+                                 MinHeight="58"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" />
+                        <Button x:Name="TestConnectionButton"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0"
+                                Content="Probar conexión"
+                                Click="TestConnectionButton_Click" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,14,0,0"
+                        Padding="20"
+                        Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="3. Ejecutar proceso de carga"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                        <TextBlock Text="Las opiniones ya cargadas se reconocerán como duplicadas."
+                                   Margin="0,5,0,14"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource MutedBrush}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="StatusTextBlock"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       Text="Listo para iniciar"
+                                       Foreground="{DynamicResource StatusBrush}"
+                                       FontWeight="SemiBold" />
+                            <ProgressBar x:Name="BusyProgressBar"
+                                         Grid.Column="1"
+                                         Width="100"
+                                         Height="8"
+                                         Visibility="Collapsed"
+                                         IsIndeterminate="True"
+                                         Foreground="{DynamicResource AccentBrush}" />
+                        </Grid>
+                        <Button x:Name="RunButton"
+                                Margin="0,12,0,0"
+                                Padding="18,12"
+                                HorizontalAlignment="Stretch"
+                                Content="Ejecutar ETL"
+                                Background="{DynamicResource AccentBrush}"
+                                Foreground="{DynamicResource AccentForegroundBrush}"
+                                BorderBrush="{DynamicResource AccentBrush}"
+                                Click="RunButton_Click" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,14,0,12"
+                        Padding="20"
+                        Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="10"
+                        BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Resumen de la ejecución"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       VerticalAlignment="Center" />
+                            <Button x:Name="OpenReportButton"
+                                    Grid.Column="1"
+                                    Padding="12,6"
+                                    Content="Abrir carpeta de informes"
+                                    Click="OpenReportButton_Click" />
+                        </Grid>
+
+                        <UniformGrid Columns="4" Rows="1" Margin="0,0,0,14">
+                            <Border Margin="0,0,8,0" Padding="12" Background="{DynamicResource KpiBlueBackgroundBrush}" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Procesados" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    <TextBlock x:Name="ProcessedCountTextBlock" Text="—" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource KpiBlueForegroundBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Margin="0,0,8,0" Padding="12" Background="{DynamicResource KpiGreenBackgroundBrush}" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Insertados" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    <TextBlock x:Name="InsertedCountTextBlock" Text="—" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource KpiGreenForegroundBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Margin="0,0,8,0" Padding="12" Background="{DynamicResource KpiAmberBackgroundBrush}" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Duplicados" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    <TextBlock x:Name="DuplicateCountTextBlock" Text="—" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource KpiAmberForegroundBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Padding="12" Background="{DynamicResource KpiRedBackgroundBrush}" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Rechazados" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    <TextBlock x:Name="RejectedCountTextBlock" Text="—" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource KpiRedForegroundBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <TextBox x:Name="LogTextBox"
+                                 MinHeight="85"
+                                 MaxHeight="145"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas"
+                                 FontSize="12"
+                                 VerticalContentAlignment="Top" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2"
+                   Text="ETL local • SQL Server • Las opiniones no se modifican en las fuentes originales"
+                   HorizontalAlignment="Center"
+                   Foreground="{DynamicResource MutedBrush}"
+                   FontSize="11" />
+    </Grid>
+</Window>
