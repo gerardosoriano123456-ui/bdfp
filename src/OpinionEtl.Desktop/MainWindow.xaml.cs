@@ -83,6 +83,15 @@ public partial class MainWindow : Window
         ThemeButton.Content = _isDarkMode ? "Modo claro" : "Modo oscuro";
     }
 
+    private void DashboardButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dashboard = new DashboardWindow(ConnectionStringTextBox.Text.Trim())
+        {
+            Owner = this
+        };
+        dashboard.Show();
+    }
+
     private void BrowseInputButton_Click(object sender, RoutedEventArgs e)
     {
         BrowseForFolder(InputPathTextBox, "Selecciona la carpeta que contiene los archivos CSV.");

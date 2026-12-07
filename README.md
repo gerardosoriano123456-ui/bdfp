@@ -119,6 +119,21 @@ Verifican la auditoría del ETL, agregados por producto/canal, tendencias de sat
 
 La primera ejecución de los datos de demostración procesa 14 filas: 12 se insertan, 1 se rechaza por calificación fuera de rango y 1 por duplicidad. Una segunda ejecución no vuelve a insertar las 12 opiniones válidas y las registra como duplicados. Para la entrega, conserva la salida de consola y toma capturas desde SQL Server Management Studio/Azure Data Studio de `dbo.fact_opinion`, las dimensiones y las consultas de validación.
 
+## Dashboard de opiniones
+
+La aplicación de escritorio incluye **Ver dashboard**, que abre una vista de indicadores consultados en vivo desde el Data Warehouse usando la misma cadena de conexión configurada para el ETL. El tablero conserva el proceso de carga y muestra:
+
+- Total y cantidad de opiniones positivas, negativas y neutrales.
+- Porcentaje de satisfacción, calculado como opiniones positivas divididas entre el total de opiniones (incluidas las no clasificadas).
+- Opiniones por fuente y canal, distribución de sentimientos y evolución mensual por fecha de opinión.
+- Calificación promedio en escala de 1 a 5; las opiniones sin calificación no participan en el promedio.
+
+Los valores se leen de `dbo.fact_opinion` y sus dimensiones a través de vistas del Data Warehouse; no se usan cifras de ejemplo ni datos locales alternativos. Si el almacén no está disponible, el tablero muestra el error de conexión en vez de presentar valores simulados. Al crear o actualizar el esquema, ejecuta `sql\01_create_dw.sql` para instalar las vistas del dashboard. Las cuatro consultas para revisión directa están en:
+
+```powershell
+sqlcmd -S localhost -E -C -i sql\03_consultas_dashboard.sql
+```
+
 ## Alcance y evolución
 
 Los documentos describen también una base relacional transaccional y API REST. No se proporcionaron credenciales, contratos de API ni datos completos de esas fuentes; por eso esta versión implementa la extracción de CSV solicitada y deja sus códigos de fuente modelados para esos canales. La base transaccional local disponible contiene opiniones con fecha e identificador, pero no comentario, producto, cliente ni calificación, por lo que no se usa como sustituto de los CSV ni se completan esos campos inventando datos.

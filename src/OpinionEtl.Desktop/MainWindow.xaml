@@ -65,6 +65,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock Text="Sistema de análisis de opiniones"
@@ -76,9 +77,14 @@
                            FontSize="14"
                            Foreground="{DynamicResource MutedBrush}" />
             </StackPanel>
-            <Button x:Name="ThemeButton"
+            <Button x:Name="DashboardButton"
                     Grid.Column="1"
                     Margin="16,4,0,0"
+                    Content="Ver dashboard"
+                    Click="DashboardButton_Click" />
+            <Button x:Name="ThemeButton"
+                    Grid.Column="2"
+                    Margin="8,4,0,0"
                     Content="Modo oscuro"
                     ToolTip="Cambiar entre tema claro y tema oscuro"
                     Click="ThemeButton_Click" />

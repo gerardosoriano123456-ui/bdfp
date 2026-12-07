@@ -582,3 +582,56 @@ AS
            Status, ErrorMessage
     FROM etl.LoadBatch;
 GO
+
+CREATE OR ALTER VIEW dbo.vw_OpinionDashboardKpis
+AS
+    SELECT COUNT_BIG(f.opinion_id) AS total_opiniones,
+           COALESCE(SUM(CASE WHEN s.nombre = N'POSITIVO' THEN CONVERT(bigint, 1) ELSE CONVERT(bigint, 0) END), 0)
+               AS opiniones_positivas,
+           COALESCE(SUM(CASE WHEN s.nombre = N'NEGATIVO' THEN CONVERT(bigint, 1) ELSE CONVERT(bigint, 0) END), 0)
+               AS opiniones_negativas,
+           COALESCE(SUM(CASE WHEN s.nombre = N'NEUTRO' THEN CONVERT(bigint, 1) ELSE CONVERT(bigint, 0) END), 0)
+               AS opiniones_neutrales,
+           CONVERT(decimal(6,2),
+               100.0 * COALESCE(SUM(CASE WHEN s.nombre = N'POSITIVO' THEN CONVERT(bigint, 1) ELSE CONVERT(bigint, 0) END), 0)
+               / NULLIF(COUNT_BIG(f.opinion_id), 0)) AS porcentaje_satisfaccion,
+           AVG(CONVERT(decimal(6,2), f.calificacion_5)) AS calificacion_promedio
+    FROM dbo.fact_opinion AS f
+    INNER JOIN dbo.dim_sentimiento AS s ON s.sentimiento_id = f.sentimiento_id;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_OpinionDashboardSources
+AS
+    SELECT s.codigo AS codigo_fuente,
+           s.nombre AS fuente,
+           s.canal,
+           COUNT_BIG(f.opinion_id) AS total_opiniones
+    FROM dbo.dim_fuente AS s
+    LEFT JOIN dbo.fact_opinion AS f ON f.fuente_id = s.fuente_id
+    GROUP BY s.fuente_id, s.codigo, s.nombre, s.canal;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_OpinionDashboardSentiments
+AS
+    WITH sentiment_counts AS
+    (
+        SELECT s.nombre AS sentimiento,
+               COUNT_BIG(f.opinion_id) AS total_opiniones
+        FROM dbo.dim_sentimiento AS s
+        LEFT JOIN dbo.fact_opinion AS f ON f.sentimiento_id = s.sentimiento_id
+        GROUP BY s.sentimiento_id, s.nombre
+    )
+    SELECT sentimiento,
+           total_opiniones,
+           CONVERT(decimal(6,2),
+               100.0 * total_opiniones / NULLIF(SUM(total_opiniones) OVER (), 0)) AS porcentaje
+    FROM sentiment_counts;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_OpinionDashboardMonthly
+AS
+    SELECT DATEFROMPARTS(YEAR(f.fecha_opinion), MONTH(f.fecha_opinion), 1) AS fecha_mes,
+           COUNT_BIG(*) AS total_opiniones
+    FROM dbo.fact_opinion AS f
+    GROUP BY YEAR(f.fecha_opinion), MONTH(f.fecha_opinion);
+GO

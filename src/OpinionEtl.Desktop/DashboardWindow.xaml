@@ -1,0 +1,196 @@
+<Window x:Class="OpinionEtl.Desktop.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dashboard de opiniones"
+        Height="860"
+        Width="1280"
+        MinHeight="720"
+        MinWidth="980"
+        WindowStartupLocation="CenterOwner"
+        Background="#F1F5F9"
+        FontFamily="Segoe UI"
+        Loaded="DashboardWindow_Loaded">
+    <Window.Resources>
+        <SolidColorBrush x:Key="DashboardTextBrush" Color="#0F172A" />
+        <SolidColorBrush x:Key="DashboardMutedBrush" Color="#64748B" />
+        <SolidColorBrush x:Key="DashboardBorderBrush" Color="#E2E8F0" />
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource DashboardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+        <Style x:Key="PanelTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource DashboardTextBrush}" />
+        </Style>
+        <Style x:Key="ProgressStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Minimum" Value="0" />
+            <Setter Property="Maximum" Value="100" />
+            <Setter Property="Background" Value="#E2E8F0" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Dashboard de opiniones"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource DashboardTextBrush}" />
+                <TextBlock Text="Voz del cliente · Indicadores del Data Warehouse"
+                           Margin="0,5,0,0"
+                           FontSize="14"
+                           Foreground="{StaticResource DashboardMutedBrush}" />
+            </StackPanel>
+            <Button x:Name="RefreshButton"
+                    Grid.Column="1"
+                    Content="Actualizar datos"
+                    Padding="16,10"
+                    FontWeight="SemiBold"
+                    Background="#2563EB"
+                    Foreground="White"
+                    BorderBrush="#2563EB"
+                    Click="RefreshButton_Click" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <UniformGrid Columns="6" Margin="0,0,0,16">
+                    <Border Margin="0,0,10,0" Padding="16" Background="White" BorderBrush="{StaticResource DashboardBorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="TOTAL DE OPINIONES" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DashboardMutedBrush}" />
+                            <TextBlock x:Name="TotalOpinionsValue" Text="—" Margin="0,7,0,0" FontSize="26" FontWeight="Bold" Foreground="#2563EB" />
+                            <TextBlock Text="Registros en el almacén" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource DashboardMutedBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,10,0" Padding="16" Background="White" BorderBrush="{StaticResource DashboardBorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="POSITIVAS" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DashboardMutedBrush}" />
+                            <TextBlock x:Name="PositiveOpinionsValue" Text="—" Margin="0,7,0,0" FontSize="26" FontWeight="Bold" Foreground="#16A34A" />
+                            <TextBlock Text="Sentimiento positivo" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource DashboardMutedBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,10,0" Padding="16" Background="White" BorderBrush="{StaticResource DashboardBorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="NEGATIVAS" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DashboardMutedBrush}" />
+                            <TextBlock x:Name="NegativeOpinionsValue" Text="—" Margin="0,7,0,0" FontSize="26" FontWeight="Bold" Foreground="#DC2626" />
+                            <TextBlock Text="Sentimiento negativo" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource DashboardMutedBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,10,0" Padding="16" Background="White" BorderBrush="{StaticResource DashboardBorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="NEUTRALES" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DashboardMutedBrush}" />
+                            <TextBlock x:Name="NeutralOpinionsValue" Text="—" Margin="0,7,0,0" FontSize="26" FontWeight="Bold" Foreground="#D97706" />
+                            <TextBlock Text="Sentimiento neutro" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource DashboardMutedBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,10,0" Padding="16" Background="White" BorderBrush="{StaticResource DashboardBorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="SATISFACCIÓN" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DashboardMutedBrush}" />
+                            <TextBlock x:Name="SatisfactionValue" Text="—" Margin="0,7,0,0" FontSize="26" FontWeight="Bold" Foreground="#0F766E" />
+                            <TextBlock Text="Opiniones positivas / total" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource DashboardMutedBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Padding="16" Background="White" BorderBrush="{StaticResource DashboardBorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="CALIFICACIÓN" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DashboardMutedBrush}" />
+                            <TextBlock x:Name="AverageRatingValue" Text="—" Margin="0,7,0,0" FontSize="26" FontWeight="Bold" Foreground="#7C3AED" />
+                            <TextBlock Text="Promedio sobre 5" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource DashboardMutedBrush}" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.1*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="0.9*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource PanelStyle}" MinHeight="260">
+                        <StackPanel>
+                            <TextBlock Text="Opiniones por fuente" Style="{StaticResource PanelTitleStyle}" />
+                            <TextBlock Text="Volumen por origen y canal de registro"
+                                       Margin="0,3,0,15"
+                                       FontSize="12"
+                                       Foreground="{StaticResource DashboardMutedBrush}" />
+                            <StackPanel x:Name="SourcesChartPanel" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource PanelStyle}" MinHeight="260">
+                        <StackPanel>
+                            <TextBlock Text="Distribución de sentimientos" Style="{StaticResource PanelTitleStyle}" />
+                            <TextBlock Text="Proporción del total de opiniones"
+                                       Margin="0,3,0,15"
+                                       FontSize="12"
+                                       Foreground="{StaticResource DashboardMutedBrush}" />
+                            <StackPanel x:Name="SentimentsChartPanel" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource PanelStyle}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Evolución de opiniones" Style="{StaticResource PanelTitleStyle}" />
+                                <TextBlock Text="Volumen mensual según la fecha registrada en cada opinión"
+                                           Margin="0,3,0,0"
+                                           FontSize="12"
+                                           Foreground="{StaticResource DashboardMutedBrush}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Text="OPINIONES / MES"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource DashboardMutedBrush}" />
+                        </Grid>
+                        <Canvas x:Name="MonthlyChart"
+                                Height="250"
+                                ClipToBounds="True"
+                                SizeChanged="MonthlyChart_SizeChanged" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusTextBlock"
+                       Text="Conectando al Data Warehouse..."
+                       TextWrapping="Wrap"
+                       Foreground="{StaticResource DashboardMutedBrush}"
+                       FontSize="11"
+                       VerticalAlignment="Center" />
+            <TextBlock x:Name="UpdatedAtTextBlock"
+                       Grid.Column="1"
+                       Margin="12,0,0,0"
+                       Text=""
+                       Foreground="{StaticResource DashboardMutedBrush}"
+                       FontSize="11"
+                       VerticalAlignment="Center" />
+        </Grid>
+    </Grid>
+</Window>
