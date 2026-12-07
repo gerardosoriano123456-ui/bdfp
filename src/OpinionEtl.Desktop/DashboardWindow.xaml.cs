@@ -18,6 +18,7 @@ public partial class DashboardWindow : Window
 {
     private static readonly CultureInfo SpanishCulture = CultureInfo.GetCultureInfo("es-DO");
     private readonly string _connectionString;
+    private readonly CancellationTokenSource _windowLifetime = new();
     private IReadOnlyList<OpinionDashboardMonth> _monthlyOpinions = Array.Empty<OpinionDashboardMonth>();
     private bool _isLoading;
 
@@ -35,6 +36,24 @@ public partial class DashboardWindow : Window
     private async void RefreshButton_Click(object sender, RoutedEventArgs e)
     {
         await LoadDashboardAsync();
+    }
+
+    private void ReturnButton_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void DashboardWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        _windowLifetime.Cancel();
+        var mainWindow = new MainWindow(_connectionString);
+        System.Windows.Application.Current.MainWindow = mainWindow;
+        mainWindow.Show();
+    }
+
+    private void DashboardWindow_Closed(object? sender, EventArgs e)
+    {
+        _windowLifetime.Dispose();
     }
 
     private void MonthlyChart_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -58,7 +77,7 @@ public partial class DashboardWindow : Window
 
         try
         {
-            var data = await new OpinionDashboardReader().LoadAsync(_connectionString);
+            var data = await new OpinionDashboardReader().LoadAsync(_connectionString, _windowLifetime.Token);
             DisplayDashboard(data);
             StatusTextBlock.Text = data.Summary.TotalOpinions == 0
                 ? "Consulta completada. El Data Warehouse todavía no contiene opiniones."
@@ -77,10 +96,16 @@ public partial class DashboardWindow : Window
         {
             ShowLoadError(exception.Message);
         }
+        catch (OperationCanceledException) when (_windowLifetime.IsCancellationRequested)
+        {
+        }
         finally
         {
             _isLoading = false;
-            RefreshButton.IsEnabled = true;
+            if (!_windowLifetime.IsCancellationRequested)
+            {
+                RefreshButton.IsEnabled = true;
+            }
         }
     }
 

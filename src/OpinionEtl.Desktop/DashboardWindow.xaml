@@ -6,9 +6,11 @@
         Width="1280"
         MinHeight="720"
         MinWidth="980"
-        WindowStartupLocation="CenterOwner"
+        WindowStartupLocation="CenterScreen"
         Background="#F1F5F9"
         FontFamily="Segoe UI"
+        Closing="DashboardWindow_Closing"
+        Closed="DashboardWindow_Closed"
         Loaded="DashboardWindow_Loaded">
     <Window.Resources>
         <SolidColorBrush x:Key="DashboardTextBrush" Color="#0F172A" />
@@ -57,15 +59,21 @@
                            FontSize="14"
                            Foreground="{StaticResource DashboardMutedBrush}" />
             </StackPanel>
-            <Button x:Name="RefreshButton"
-                    Grid.Column="1"
-                    Content="Actualizar datos"
-                    Padding="16,10"
-                    FontWeight="SemiBold"
-                    Background="#2563EB"
-                    Foreground="White"
-                    BorderBrush="#2563EB"
-                    Click="RefreshButton_Click" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="ReturnButton"
+                        Content="Volver al sistema"
+                        Margin="0,0,8,0"
+                        Padding="16,10"
+                        Click="ReturnButton_Click" />
+                <Button x:Name="RefreshButton"
+                        Content="Actualizar datos"
+                        Padding="16,10"
+                        FontWeight="SemiBold"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderBrush="#2563EB"
+                        Click="RefreshButton_Click" />
+            </StackPanel>
         </Grid>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">

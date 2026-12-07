@@ -121,7 +121,7 @@ La primera ejecución de los datos de demostración procesa 14 filas: 12 se inse
 
 ## Dashboard de opiniones
 
-La aplicación de escritorio incluye **Ver dashboard**, que abre una vista de indicadores consultados en vivo desde el Data Warehouse usando la misma cadena de conexión configurada para el ETL. El tablero conserva el proceso de carga y muestra:
+La aplicación de escritorio incluye **Ver dashboard**, que abre una vista de indicadores consultados en vivo desde el Data Warehouse usando la misma cadena de conexión configurada para el ETL. Al abrirlo, la ventana ETL se cierra; **Volver al sistema** o cerrar el dashboard reabre la ventana ETL con la misma cadena de conexión. El tablero conserva el proceso de carga y muestra:
 
 - Total y cantidad de opiniones positivas, negativas y neutrales.
 - Porcentaje de satisfacción, calculado como opiniones positivas divididas entre el total de opiniones (incluidas las no clasificadas).

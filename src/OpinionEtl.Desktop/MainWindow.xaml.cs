@@ -66,6 +66,11 @@ public partial class MainWindow : Window
     };
 
     public MainWindow()
+        : this(null)
+    {
+    }
+
+    public MainWindow(string? connectionString)
     {
         InitializeComponent();
         ApplyTheme();
@@ -73,7 +78,7 @@ public partial class MainWindow : Window
         var workspace = FindWorkspaceRoot();
         InputPathTextBox.Text = Path.Combine(workspace, "data");
         RejectedPathTextBox.Text = Path.Combine(workspace, "evidence");
-        ConnectionStringTextBox.Text = EtlRunner.DefaultConnectionString;
+        ConnectionStringTextBox.Text = connectionString ?? EtlRunner.DefaultConnectionString;
     }
 
     private void ThemeButton_Click(object sender, RoutedEventArgs e)
@@ -85,11 +90,10 @@ public partial class MainWindow : Window
 
     private void DashboardButton_Click(object sender, RoutedEventArgs e)
     {
-        var dashboard = new DashboardWindow(ConnectionStringTextBox.Text.Trim())
-        {
-            Owner = this
-        };
+        var dashboard = new DashboardWindow(ConnectionStringTextBox.Text.Trim());
+        System.Windows.Application.Current.MainWindow = dashboard;
         dashboard.Show();
+        Close();
     }
 
     private void BrowseInputButton_Click(object sender, RoutedEventArgs e)
